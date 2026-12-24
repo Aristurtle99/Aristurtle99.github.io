@@ -909,3 +909,53 @@ html[data-font="mono"] .home .quote {
   color: var(--text-faint);
   white-space: nowrap;
 }
+
+/* ---------- Slightly bigger text (everything except header and footer) ---------- */
+/* Comes last so it wins over the sizes above. Header ("menu") and footer
+   links keep their own sizes. */
+
+html[data-font="mono"] body { font-size: 17px; }
+html[data-font="mono"] .hero-name { font-size: 46px; }
+html[data-font="mono"] .hero-headline { font-size: 19px; }
+html[data-font="mono"] .home .hero-bio { font-size: 19px; }
+html[data-font="mono"] .project-card h3 { font-size: 18px; }
+html[data-font="mono"] .project-group-title { font-size: 20px; }
+html[data-font="mono"] .quote-text { font-size: 15px; }
+html[data-font="mono"] .quote-meaning { font-size: 12px; }
+html[data-font="mono"] .post-header h1 { font-size: 34px; }
+html[data-font="mono"] .post-body h2 { font-size: 23px; }
+html[data-font="mono"] .post-body h3 { font-size: 19px; }
+
+/* Small mono labels in the content (status tags, code/live links, copy
+   buttons, the writing list) go up one size too */
+html[data-font="mono"] main .mono,
+html[data-font="mono"] .status,
+html[data-font="mono"] .project-links,
+html[data-font="mono"] .copy-button,
+html[data-font="mono"] .section-title {
+  font-size: 14px;
+}
+
+/* Footer stays exactly as it was */
+html[data-font="mono"] .site-footer { font-size: 13px; }
+
+/* Short laptop screens: still a little smaller, so the home page fits */
+@media (min-width: 760px) and (max-height: 780px) {
+  html[data-font="mono"] .home .hero-name { font-size: 38px; }
+  html[data-font="mono"] .home .hero-bio { font-size: 17px; }
+}
+
+/* Phones */
+@media (max-width: 600px) {
+  html[data-font="mono"] .home .hero-bio { font-size: 16px; }
+  html[data-font="mono"] .quote-text { font-size: 13px; }
+}
+
+/* ---------- Menu at the far right of the window ----------
+   The header sits inside the 900px-wide column, so on wide screens the
+   menu used to line up with the text. This slides it over to 32px from the
+   window's right edge. It's a visual shift only (position: relative), so
+   nothing else on the page moves. On narrow screens it stays put. */
+.site-header .menu {
+  left: max(0px, calc((100vw - 100%) / 2 - 32px));
+}
