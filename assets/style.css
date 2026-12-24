@@ -910,45 +910,47 @@ html[data-font="mono"] .home .quote {
   white-space: nowrap;
 }
 
-/* ---------- Slightly bigger text (everything except header and footer) ---------- */
-/* Comes last so it wins over the sizes above. Header ("menu") and footer
-   links keep their own sizes. */
+/* ---------- Text sizes (bigger than the defaults above) ---------- */
+/* Comes last so it wins over the sizes above. */
 
-html[data-font="mono"] body { font-size: 17px; }
-html[data-font="mono"] .hero-name { font-size: 46px; }
-html[data-font="mono"] .hero-headline { font-size: 19px; }
-html[data-font="mono"] .home .hero-bio { font-size: 19px; }
-html[data-font="mono"] .project-card h3 { font-size: 18px; }
-html[data-font="mono"] .project-group-title { font-size: 20px; }
-html[data-font="mono"] .quote-text { font-size: 15px; }
-html[data-font="mono"] .quote-meaning { font-size: 12px; }
-html[data-font="mono"] .post-header h1 { font-size: 34px; }
-html[data-font="mono"] .post-body h2 { font-size: 23px; }
-html[data-font="mono"] .post-body h3 { font-size: 19px; }
+html[data-font="mono"] body { font-size: 19.5px; }
+html[data-font="mono"] .hero-name { font-size: 53px; }
+html[data-font="mono"] .hero-headline { font-size: 22px; }
+html[data-font="mono"] .home .hero-bio { font-size: 22px; }
+html[data-font="mono"] .project-card h3 { font-size: 21px; }
+html[data-font="mono"] .project-group-title { font-size: 23px; }
+html[data-font="mono"] .quote-text { font-size: 17px; }
+html[data-font="mono"] .quote-meaning { font-size: 14px; }
+html[data-font="mono"] .post-header h1 { font-size: 39px; }
+html[data-font="mono"] .post-body h2 { font-size: 26px; }
+html[data-font="mono"] .post-body h3 { font-size: 22px; }
 
 /* Small mono labels in the content (status tags, code/live links, copy
-   buttons, the writing list) go up one size too */
+   buttons, the writing list) */
 html[data-font="mono"] main .mono,
 html[data-font="mono"] .status,
 html[data-font="mono"] .project-links,
 html[data-font="mono"] .copy-button,
 html[data-font="mono"] .section-title {
-  font-size: 14px;
+  font-size: 16px;
 }
 
-/* Footer stays exactly as it was */
-html[data-font="mono"] .site-footer { font-size: 13px; }
+/* Header ("menu" and its dropdown) and footer links */
+.menu summary,
+.menu-panel a { font-size: 15px; }
+html[data-font="mono"] .site-footer { font-size: 15px; }
 
-/* Short laptop screens: still a little smaller, so the home page fits */
+/* Short laptop screens: a little smaller, so the home page still fits */
 @media (min-width: 760px) and (max-height: 780px) {
-  html[data-font="mono"] .home .hero-name { font-size: 38px; }
-  html[data-font="mono"] .home .hero-bio { font-size: 17px; }
+  html[data-font="mono"] .home .hero-name { font-size: 44px; }
+  html[data-font="mono"] .home .hero-bio { font-size: 19.5px; }
 }
 
 /* Phones */
 @media (max-width: 600px) {
-  html[data-font="mono"] .home .hero-bio { font-size: 16px; }
-  html[data-font="mono"] .quote-text { font-size: 13px; }
+  html[data-font="mono"] body { font-size: 18px; }
+  html[data-font="mono"] .home .hero-bio { font-size: 18px; }
+  html[data-font="mono"] .quote-text { font-size: 15px; }
 }
 
 /* ---------- Menu at the far right of the window ----------
@@ -958,4 +960,77 @@ html[data-font="mono"] .site-footer { font-size: 13px; }
    nothing else on the page moves. On narrow screens it stays put. */
 .site-header .menu {
   left: max(0px, calc((100vw - 100%) / 2 - 32px));
+}
+
+/* ---------- Home: centre the whole block, name top to bio bottom ----------
+   The name + quote row is back in the normal flow, so the hero box runs
+   from the top of the name to the bottom of the bio, and that whole box is
+   what gets centred. Header and footer are lifted out of the flow and the
+   main area gets equal padding top and bottom, so the middle of the hero
+   lands on the middle of the window (not just the middle of the space
+   between a short header and a taller footer). */
+@media (min-width: 760px) {
+  .home .wrap {
+    position: relative;
+  }
+  .home .site-header {
+    position: absolute;
+    top: 0;
+    left: 24px;
+    right: 24px;
+  }
+  .home .site-footer {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+  }
+  .home main {
+    min-height: 100vh;
+    box-sizing: border-box;
+    padding: 76px 0;          /* same at top and bottom: keeps clear of header and footer */
+  }
+  .home .hero {
+    margin: 0;
+  }
+  .home .hero-top {
+    position: static;
+    margin-bottom: 40px;
+  }
+}
+
+@media (min-width: 760px) and (max-height: 780px) {
+  .home .hero-top {
+    margin-bottom: 30px;
+  }
+  .home main {
+    padding: 60px 0;
+  }
+}
+
+/* The quote (Latin + translation) can be a little taller than the name on
+   smaller screens. This negative top margin stops it from making the row
+   taller, so the block always starts exactly at the top of the name. */
+@media (min-width: 760px) {
+  .home .quote,
+  html[data-font="mono"] .home .quote {
+    margin-top: -200px;
+  }
+}
+
+/* Phones: a touch less space under the name so the page doesn't scroll */
+@media (max-width: 759px) {
+  .home .hero-top {
+    margin-bottom: 24px;
+  }
+}
+
+/* Fine-tune: the name's letters start a few pixels below its box and the
+   bio's last line ends a few pixels above its box, so nudge the block down
+   1.5px to centre the visible text itself */
+@media (min-width: 760px) {
+  .home .hero {
+    top: 1.5px;
+  }
 }
