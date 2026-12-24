@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- build.py replaces every {{...}} below -->
+  <title>{{title}} · Wildan</title>
+  <meta name="description" content="{{summary}}">
+  <!-- Link preview when the post is shared (same image as the rest of the site) -->
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="Wildan">
+  <meta property="og:title" content="{{title}}">
+  <meta property="og:description" content="{{summary}}">
+  <meta property="og:url" content="https://aristurtle99.github.io/writing/{{slug}}.html">
+  <meta property="og:image" content="https://aristurtle99.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@w1ld9n">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="../assets/style.css">
+
+  <!-- KaTeX: renders the LaTeX in posts ($...$ inline, $$...$$ display) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.querySelector('.post-body'), {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '$', right: '$', display: false }
+      ]
+    });"></script>
+
+  <script src="../assets/theme.js"></script>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Navigation lives in a small dropdown (a <details> element: click
+         "menu" to open, click again or anywhere else to close) -->
+    <header class="site-header">
+      <details class="menu">
+        <summary>menu</summary>
+        <nav class="menu-panel" aria-label="Main">
+          <a href="../">home</a>
+          <a href="../projects.html">projects</a>
+          <a href="./">writing</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+      <article>
+        <header class="post-header">
+          <h1>{{title}}</h1>
+          <span class="mono">{{date}}</span>
+        </header>
+        <div class="post-body">
+{{content}}
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer mono">
+      <span><a href="./">← all writing</a></span>
+      <span><a href="https://github.com/Aristurtle99">github</a> · <a href="https://x.com/w1ld9n">x</a> · <a href="https://www.linkedin.com/in/muhammad-wildan-tadas-b20800267/">linkedin</a> · <a href="../contact.html">email</a></span>
+    </footer>
+
+  </div>
+
+  <!-- Loss-landscape background (settings live in assets/site.js) -->
+  <script src="../assets/site.js"></script>
+  <script src="../quirks/landscape.js"></script>
+</body>
+</html>

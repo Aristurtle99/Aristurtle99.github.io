@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Projects · Wildan</title>
+  <meta name="description" content="Projects by Wildan: curious RL agents, LLM reasoning, models built from scratch.">
+
+  <!-- Link preview: how this page looks when the link is shared on X,
+       LinkedIn, WhatsApp, Discord. The image is assets/og.png (1200×630). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wildan">
+  <meta property="og:title" content="Projects · Wildan">
+  <meta property="og:description" content="First year at BITS Pilani, Goa. Building my way through machine learning.">
+  <meta property="og:url" content="https://aristurtle99.github.io/projects.html">
+  <meta property="og:image" content="https://aristurtle99.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wildan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@w1ld9n">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Navigation lives in a small dropdown (a <details> element: click
+         "menu" to open, click again or anywhere else to close) -->
+    <header class="site-header">
+      <details class="menu">
+        <summary>menu</summary>
+        <nav class="menu-panel" aria-label="Main">
+          <a href="./">home</a>
+          <a href="projects.html" aria-current="page">projects</a>
+          <a href="writing/">writing</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+      <h1 class="hero-name" style="font-size: 44px;">Projects</h1>
+
+      <!-- ===== Current (in progress) ===== -->
+      <!-- id="current" lets other pages link straight here: projects.html#current -->
+      <h2 class="project-group-title" id="current">Current</h2>
+      <div class="project-list">
+
+        <article class="project-card">
+          <h3>Curious agent <span class="status">in progress · dec 2026</span></h3>
+          <p>A PPO agent in MiniGrid that explores using a JEPA world model's prediction error as its curiosity reward. The bet: predicting in latent space should ignore unpredictable noise (a "noisy TV") that traps pixel-prediction curiosity. Compared against pixel-prediction curiosity and RND.</p>
+          <div class="project-links">
+            <a href="https://github.com/Aristurtle99/curious-agent">code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Inside the loop <span class="status">in progress · nov 2026</span></h3>
+          <p>Small reasoning models often get stuck saying "Wait…" and second-guessing correct work. Using Qwen3.5-0.8B on MATH-500: logit lens, banned-word runs and activation steering to find a "stuck" direction, then weight-space programming and agent harnesses to patch it.</p>
+          <div class="project-links">
+            <a href="https://github.com/Aristurtle99/inside-the-loop">code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Clinical NLP distillation <span class="status">in progress · dec 2026</span></h3>
+          <p>Distilling a large language model into a small one for clinical text: getting most of the big model's quality at a fraction of the size.</p>
+        </article>
+
+      </div>
+
+      <!-- ===== Done ===== -->
+      <h2 class="project-group-title" id="done">Done</h2>
+      <div class="project-list">
+
+        <article class="project-card">
+          <h3>GPT from scratch <span class="status done">done · nov 2026</span></h3>
+          <p>A character-level GPT built step by step after Karpathy's "Let's build GPT": self-attention, multi-head attention, residual connections, layer norm. Written as a longer, explained notebook for people newer to Python.</p>
+          <div class="project-links">
+            <a href="https://github.com/Aristurtle99/gpt-from-scratch">code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Neural network in NumPy <span class="status done">done · oct 2026</span></h3>
+          <p>A 2-4-1 network (tanh hidden layer, sigmoid output) with hand-written backprop, trained with log-loss to classify points inside or outside the unit circle. 98.25% accuracy.</p>
+          <div class="project-links">
+            <a href="https://github.com/Aristurtle99/Neural-Network-from-scratch-using-Numpy">code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>Activation functions, visually <span class="status done">done · nov 2026</span></h3>
+          <p>An interactive page for building intuition about how ReLU, sigmoid and tanh let a network bend straight lines into curves. <span class="vibecoded">[vibecoded]</span></p>
+          <div class="project-links">
+            <a href="https://aristurtle99.github.io/activations/">live</a>
+            <a href="https://github.com/Aristurtle99/activations">code</a>
+          </div>
+        </article>
+
+        <article class="project-card">
+          <h3>ASL glove <span class="status done">done · nov 2026</span></h3>
+          <p>A glove with flex sensors and an Arduino that reads finger bends and speaks the signed word out loud. <span class="vibecoded">[vibecoded]</span></p>
+          <div class="project-links">
+            <a href="https://github.com/Aristurtle99/asl-glove">code</a>
+          </div>
+        </article>
+
+      </div>
+    </main>
+
+    <footer class="site-footer mono">
+      <span><a href="https://github.com/Aristurtle99">github</a> · <a href="https://x.com/w1ld9n">x</a> · <a href="https://www.linkedin.com/in/muhammad-wildan-tadas-b20800267/">linkedin</a> · <a href="contact.html">email</a></span>
+    </footer>
+
+  </div>
+
+  <!-- Loss-landscape background (settings live in assets/site.js) -->
+  <script src="assets/site.js"></script>
+  <script src="quirks/landscape.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Wildan</title>
+  <meta name="description" content="Wildan. First year at BITS Pilani, Goa. Building my way through machine learning.">
+
+  <!-- Link preview: how this page looks when the link is shared on X,
+       LinkedIn, WhatsApp, Discord. The image is assets/og.png (1200×630). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wildan">
+  <meta property="og:title" content="Wildan">
+  <meta property="og:description" content="First year at BITS Pilani, Goa. Building my way through machine learning.">
+  <meta property="og:url" content="https://aristurtle99.github.io/">
+  <meta property="og:image" content="https://aristurtle99.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wildan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@w1ld9n">
+
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <!-- Fonts: Newsreader (body) + JetBrains Mono (labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap">
+
+  <link rel="stylesheet" href="assets/style.css">
+
+  <!-- theme.js runs before the page paints: sets dark mode + font -->
+  <script src="assets/theme.js"></script>
+</head>
+<body class="home">
+
+  <div class="wrap">
+
+    <!-- Navigation lives in a small dropdown (a <details> element: click
+         "menu" to open, click again or anywhere else to close) -->
+    <header class="site-header">
+      <details class="menu">
+        <summary>menu</summary>
+        <nav class="menu-panel" aria-label="Main">
+          <a href="./" aria-current="page">home</a>
+          <a href="projects.html">projects</a>
+          <a href="writing/">writing</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+
+      <!-- ===== Hero ===== -->
+      <div class="hero">
+        <!-- Name on the left; quote.js puts the quote right after it, on the right -->
+        <div class="hero-top">
+          <h1 class="hero-name" id="hero-name">Wildan</h1>
+        </div>
+
+        <p class="hero-bio" id="hero-bio">
+          First year at BITS Pilani, Goa campus. I've been teaching myself machine learning by building things, and along the way I've explored mechanistic interpretability, LLM reasoning, distillation, and RL with world models. I think artificial intelligence is going to bring radical change, and I'm obsessed with understanding how these models think and work. Here's what I'm <a href="projects.html#current">currently working on</a>. In my free time I listen to <a href="https://open.spotify.com/playlist/1WO7H22gJaJWmaceAMVFA8">music</a> and post on <a href="https://x.com/w1ld9n">twitter</a>.
+        </p>
+
+      </div>
+
+    </main>
+
+    <!-- "Find me" links live in the footer, always visible at the bottom -->
+    <footer class="site-footer mono">
+      <span class="find-me"><a href="https://github.com/Aristurtle99">github</a> · <a href="https://x.com/w1ld9n">x</a> · <a href="https://www.linkedin.com/in/muhammad-wildan-tadas-b20800267/">linkedin</a> · <a href="contact.html">email</a></span>
+    </footer>
+
+  </div>
+
+  <!-- site.js fills the data sections; the quirk files add the ambient bits.
+       landscape.js / agent.js draw on a canvas behind the whole page (only the
+       one picked in QUIRK_DEFAULTS runs); quote.js decodes the Latin quote by the name. -->
+  <script src="assets/site.js"></script>
+  <script src="quirks/landscape.js"></script>
+  <script src="quirks/quote.js"></script>
+  <script src="quirks/attention.js"></script>
+  <script src="quirks/logitlens.js"></script>
+</body>
+</html>

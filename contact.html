@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact · Wildan</title>
+  <meta name="description" content="How to reach Wildan by email.">
+
+  <!-- Link preview: how this page looks when the link is shared on X,
+       LinkedIn, WhatsApp, Discord. The image is assets/og.png (1200×630). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Wildan">
+  <meta property="og:title" content="Email · Wildan">
+  <meta property="og:description" content="First year at BITS Pilani, Goa. Building my way through machine learning.">
+  <meta property="og:url" content="https://aristurtle99.github.io/contact.html">
+  <meta property="og:image" content="https://aristurtle99.github.io/assets/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Wildan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:creator" content="@w1ld9n">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/theme.js"></script>
+</head>
+<body>
+
+  <div class="wrap">
+
+    <!-- Navigation lives in a small dropdown (a <details> element: click
+         "menu" to open, click again or anywhere else to close) -->
+    <header class="site-header">
+      <details class="menu">
+        <summary>menu</summary>
+        <nav class="menu-panel" aria-label="Main">
+          <a href="./">home</a>
+          <a href="projects.html">projects</a>
+          <a href="writing/">writing</a>
+        </nav>
+      </details>
+    </header>
+
+    <main>
+      <h1 class="hero-name" style="font-size: 44px;">Email</h1>
+
+      <!-- The addresses are filled in by site.js from data-user + data-domain,
+           so they never appear whole in this file (keeps scrapers out) -->
+      <ul class="contact-list" style="margin-top: 32px;">
+        <li class="contact-row">
+          <span class="mono">personal</span>
+          <span class="contact-address" id="email-personal" data-user="wildanmuhammad0301" data-domain="gmail.com"></span>
+          <button class="copy-button" type="button" data-copy-from="email-personal">copy</button>
+        </li>
+        <li class="contact-row">
+          <span class="mono">college</span>
+          <span class="contact-address" id="email-bits" data-user="f20261265" data-domain="goa.bits-pilani.ac.in"></span>
+          <button class="copy-button" type="button" data-copy-from="email-bits">copy</button>
+        </li>
+      </ul>
+
+      <noscript>
+        <p class="mono">wildanmuhammad0301 [at] gmail [dot] com<br>f20261265 [at] goa [dot] bits-pilani [dot] ac [dot] in</p>
+      </noscript>
+    </main>
+
+    <footer class="site-footer mono">
+      <span><a href="./">← home</a></span>
+      <span><a href="https://github.com/Aristurtle99">github</a> · <a href="https://x.com/w1ld9n">x</a> · <a href="https://www.linkedin.com/in/muhammad-wildan-tadas-b20800267/">linkedin</a> · <a href="contact.html">email</a></span>
+    </footer>
+
+  </div>
+
+  <!-- Loss-landscape background + email/copy setup (both in assets/site.js) -->
+  <script src="assets/site.js"></script>
+  <script src="quirks/landscape.js"></script>
+</body>
+</html>

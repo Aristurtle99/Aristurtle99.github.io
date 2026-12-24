@@ -1,0 +1,911 @@
+/* =========================================================
+   style.css — one stylesheet for every page on the site
+   =========================================================
+   How it's organised:
+   1. Colour + font variables (light theme, dark theme)
+   2. Base page styles (body, links, headings)
+   3. Layout pieces (header, sections, footer)
+   4. Components (cards, status tags, writing list, contact rows)
+   5. Quirk areas (canvas, attention overlay, name decode)
+   6. Post pages (writing)
+   7. Small screens
+   ========================================================= */
+
+/* ---------- 1. Variables ----------
+   Every colour on the site comes from these. To change the
+   look, change these values, not the rules further down.   */
+
+:root {
+  --bg: #fbfaf7;              /* page background: warm off-white */
+  --bg-raised: #ffffff;       /* cards sit slightly above the page */
+  --text: #0d0d0d;            /* main text: near-pure black */
+  --text-soft: #5c5750;       /* secondary text */
+  --text-faint: #8a847b;      /* dates, captions */
+  --line: #e6e1d8;            /* hairline borders */
+  --accent: #b4532a;          /* muted rust: links, highlights, quirks */
+  --accent-soft: rgba(180, 83, 42, 0.10);  /* rust wash behind tags */
+
+  --serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --max-width: 900px;         /* width of the main column */
+}
+
+/* Dark theme. theme.js sets data-theme="dark" on <html>. */
+html[data-theme="dark"] {
+  --bg: #080808;              /* near-pure black */
+  --bg-raised: #111111;
+  --text: #f5f5f3;
+  --text-soft: #b8b8b3;
+  --text-faint: #7a7a76;
+  --line: #222222;
+  --accent: #e8956b;
+  --accent-soft: rgba(232, 149, 107, 0.12);
+}
+
+/* All-mono mode (theme.js sets data-font="mono"): the serif variable
+   points at the mono font, and sizes come down because mono runs wider */
+html[data-font="mono"] {
+  --serif: var(--mono);
+}
+
+html[data-font="mono"] body {
+  font-size: 15px;
+  line-height: 1.75;
+}
+
+html[data-font="mono"] .hero-name {
+  font-size: 40px;
+  letter-spacing: -0.02em;
+  margin-bottom: 40px;        /* room for the quote beside it */
+}
+
+html[data-font="mono"] .hero-headline {
+  font-size: 17px;
+}
+
+html[data-font="mono"] .project-card h3 {
+  font-size: 16px;
+}
+
+html[data-font="mono"] .project-group-title {
+  font-size: 18px;
+}
+
+html[data-font="mono"] .home .hero-bio {
+  font-size: 17px;
+  line-height: 1.7;
+}
+
+/* JetBrains Mono is only loaded upright, so no fake italics */
+html[data-font="mono"] .quote-text,
+html[data-font="mono"] .quote-meaning,
+html[data-font="mono"] .empty-note {
+  font-style: normal;
+}
+
+html[data-font="mono"] .quote {
+  width: 400px;               /* mono runs wide: fit the Latin on one line */
+}
+
+html[data-font="mono"] .quote-text {
+  font-size: 14px;
+}
+
+@media (max-width: 600px) {
+  html[data-font="mono"] .quote {
+    width: 46%;
+  }
+  html[data-font="mono"] .quote-text {
+    font-size: 12px;
+  }
+}
+
+html[data-font="mono"] .quote-meaning {
+  font-size: 11px;
+}
+
+html[data-font="mono"] .post-header h1 {
+  font-size: 30px;
+}
+
+html[data-font="mono"] .post-body h2 {
+  font-size: 21px;
+}
+
+html[data-font="mono"] .post-body h3 {
+  font-size: 17px;
+}
+
+/* ---------- 2. Base ---------- */
+
+/* Anything with the "hidden" attribute stays hidden, even if a rule
+   below gives it display: block or flex */
+[hidden] {
+  display: none !important;
+}
+
+* {
+  box-sizing: border-box;     /* width includes padding + border */
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--serif);
+  font-size: 19px;
+  font-weight: 300;           /* light: thinner strokes than regular (400) */
+  line-height: 1.6;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+h1, h2, h3 {
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+/* The small monospace labels used for section titles, dates and tags */
+.mono {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.01em;
+}
+
+/* Hidden visually but still read by screen readers */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+/* ---------- 3. Layout ---------- */
+
+.wrap {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Top bar: only the small "menu" dropdown, on the right */
+.site-header {
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 28px;
+  padding-bottom: 28px;
+  position: relative;
+  z-index: 5;                 /* the open menu sits above the page */
+}
+
+.menu {
+  position: relative;
+}
+
+/* The "menu" button itself: small, faint mono text */
+.menu summary {
+  list-style: none;           /* hide the default ▸ triangle */
+  cursor: pointer;
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-faint);
+  user-select: none;
+}
+
+.menu summary::-webkit-details-marker {
+  display: none;              /* Safari's version of the triangle */
+}
+
+.menu summary::after {
+  content: " +";
+}
+
+.menu[open] summary::after {
+  content: " −";
+}
+
+.menu summary:hover,
+.menu[open] summary {
+  color: var(--text-soft);
+}
+
+/* The dropdown panel */
+.menu-panel {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  min-width: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.menu-panel a {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: var(--text-soft);
+  text-decoration: none;
+  padding: 6px 10px;
+  border-radius: 5px;
+}
+
+.menu-panel a:hover {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.menu-panel a[aria-current="page"] {
+  color: var(--accent);
+}
+
+/* Each block on the page (now, projects, writing...) is a section */
+section {
+  margin-top: 64px;
+}
+
+.section-title {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-faint);
+  text-transform: lowercase;
+  margin-bottom: 20px;
+}
+
+.section-more {
+  display: inline-block;
+  margin-top: 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.site-footer {
+  margin-top: 64px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+  color: var(--text-faint);
+  display: flex;
+  justify-content: center;    /* links in the middle, no divider line */
+  flex-wrap: wrap;
+  gap: 12px 28px;
+}
+
+/* Footer links are grey, not rust; they light up on hover */
+.site-footer a {
+  color: var(--text-faint);
+  text-decoration-color: var(--line);
+}
+
+.site-footer a:hover {
+  color: var(--text-soft);
+  text-decoration-color: currentColor;
+}
+
+.home .hero {
+  margin-bottom: 44px;
+}
+
+/* The bio is the main thing on the home page: bigger and full brightness */
+.home .hero-bio {
+  font-size: 23px;
+  line-height: 1.55;
+  max-width: none;            /* run the full width, to the right edge of the quote and nav */
+}
+
+.find-me a {
+  margin: 0 2px;
+}
+
+@media (min-width: 760px) {
+  .home .wrap {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Three rows: empty space / the hero / "currently working on".
+     The two outer rows are always equal, so the hero (name, quote, bio)
+     sits in the exact middle of the screen, whatever is below it. */
+  .home main {
+    flex: 1;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+  .home .hero {
+    grid-row: 2;
+    margin-bottom: 0;
+  }
+  
+  .home .site-header {
+    padding-top: 22px;
+    padding-bottom: 22px;
+  }
+  .home .site-footer {
+    margin-top: 0;
+    padding-top: 18px;
+    padding-bottom: 26px;
+  }
+}
+
+/* ---------- Hero (top of the home page) ---------- */
+
+.hero-name {
+  font-size: 56px;
+  letter-spacing: -0.01em;
+  margin-bottom: 20px;
+}
+
+.hero-headline {
+  font-size: 22px;
+  color: var(--text-soft);
+  margin: 0 0 20px;
+}
+
+.hero-bio {
+  margin: 0 0 20px;
+  max-width: 46em;            /* keep lines readable on a wide page */
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  font-family: var(--mono);
+  font-size: 13px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- 4. Components ---------- */
+
+/* Status tag: "in progress · dec 2026" */
+.status {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--accent);
+  background: var(--accent-soft);
+  border-radius: 4px;
+  padding: 1px 7px;
+}
+
+.status.done {
+  color: var(--text-soft);
+  background: transparent;
+  border: 1px solid var(--line);
+}
+
+.status.paused {
+  color: var(--text-faint);
+  background: transparent;
+  border: 1px dashed var(--line);
+}
+
+/* Project cards */
+/* Cards sit two across on wide screens, one across on narrow ones */
+.project-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 16px;
+}
+
+/* Translucent, so the loss-landscape lines show faintly through */
+.project-card {
+  background: rgba(255, 255, 255, 0.025);
+  backdrop-filter: blur(1.5px);
+  -webkit-backdrop-filter: blur(1.5px);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 18px 20px;
+}
+
+.project-card h3 {
+  font-size: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+}
+
+.project-card p {
+  margin: 6px 0 10px;
+  color: var(--text-soft);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  font-family: var(--mono);
+  font-size: 13px;
+}
+
+.project-group-title {
+  font-size: 22px;
+  margin: 48px 0 16px;
+  scroll-margin-top: 24px;    /* a little space above when jumped to via #current */
+}
+
+/* Writing list */
+.post-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.post-list li {
+  display: flex;
+  gap: 16px;
+  padding: 8px 0;
+  align-items: baseline;
+}
+
+.post-list .mono {
+  color: var(--text-faint);
+  flex-shrink: 0;
+  min-width: 96px;
+}
+
+.empty-note {
+  color: var(--text-faint);
+  font-style: italic;
+}
+
+/* Contact page: one row per email, with a copy button */
+.contact-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 6px 16px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.contact-row .mono {
+  color: var(--text-faint);
+  min-width: 110px;
+}
+
+.contact-address {
+  font-size: 22px;
+  flex: 1 1 auto;
+  overflow-wrap: anywhere;    /* long addresses wrap on phones */
+}
+
+.copy-button {
+  font-family: var(--mono);
+  font-size: 13px;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text-soft);
+  padding: 4px 12px;
+  cursor: pointer;
+}
+
+.copy-button:hover,
+.copy-button.copied {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- 5. Quirk areas ---------- */
+
+/* The wandering agent's canvas: fixed behind everything, never clickable */
+.ambient-canvas {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Latin quote: small and quiet, in the top-right corner of the hero,
+   level with the name (the hero is position: relative so it can sit there) */
+.hero {
+  position: relative;
+}
+
+.quote {
+  position: absolute;
+  top: 14px;
+  right: 0;
+  width: 300px;
+  text-align: right;
+  pointer-events: none;       /* the box ignores the mouse… */
+}
+
+.quote-text {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 17px;
+  line-height: 1.35;
+  color: var(--text-soft);
+  pointer-events: auto;       /* …except the quote, so hovering replays it */
+}
+
+/* Letters still being decoded */
+.quote-text .lens-char.unsure {
+  color: var(--text-faint);
+}
+
+.quote-meaning {
+  margin-top: 4px;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 13px;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity 1s ease;
+}
+
+/* On phones there's only room beside the name for the Latin itself */
+@media (max-width: 600px) {
+  .quote {
+    top: 10px;
+    width: 46%;
+  }
+  .quote-text {
+    font-size: 14px;
+  }
+  .quote-meaning {
+    display: none;
+  }
+}
+
+/* Attention-on-hover: words in the bio and the line overlay */
+.attn-host {
+  position: relative;
+}
+
+.attn-word {
+  border-radius: 3px;
+  transition: background-color 0.15s ease;
+  cursor: default;
+}
+
+.attn-word.attn-source {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.attn-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;      /* lines never block hovering */
+  overflow: visible;
+}
+
+/* Logit-lens name decode */
+.hero-name .lens-char {
+  display: inline-block;
+}
+
+.hero-name .lens-char.unsure {
+  color: var(--text-faint);
+}
+
+/* ---------- 6. Post pages ---------- */
+
+.post-header h1 {
+  font-size: 40px;
+  margin-bottom: 8px;
+}
+
+.post-header .mono {
+  color: var(--text-faint);
+}
+
+.post-body {
+  margin-top: 40px;
+  max-width: 46em;            /* readable line length inside the wide page */
+}
+
+.post-body h2 {
+  font-size: 28px;
+  margin: 48px 0 12px;
+}
+
+.post-body h3 {
+  font-size: 22px;
+  margin: 36px 0 8px;
+}
+
+.post-body img {
+  max-width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+}
+
+.post-body code {
+  font-family: var(--mono);
+  font-size: 0.82em;
+  background: var(--accent-soft);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+.post-body pre {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 14px 16px;
+  overflow-x: auto;
+}
+
+.post-body pre code {
+  background: none;
+  padding: 0;
+  font-size: 14px;
+}
+
+.post-body blockquote {
+  margin: 24px 0;
+  padding-left: 16px;
+  border-left: 2px solid var(--accent);
+  color: var(--text-soft);
+}
+
+.post-body table {
+  border-collapse: collapse;
+  font-size: 16px;
+}
+
+.post-body th,
+.post-body td {
+  border-bottom: 1px solid var(--line);
+  padding: 6px 12px;
+  text-align: left;
+}
+
+/* Long equations scroll sideways instead of breaking the page */
+.post-body .katex-display {
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* ---------- 7. Small screens ---------- */
+
+@media (max-width: 600px) {
+  body {
+    font-size: 18px;
+  }
+
+  .hero-name {
+    font-size: 42px;
+  }
+
+  .hero-headline {
+    font-size: 19px;
+  }
+
+  .home .hero-bio {
+    font-size: 20px;
+  }
+
+  html[data-font="mono"] .home .hero-bio {
+    font-size: 15px;
+  }
+
+    .post-list li {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+/* ---------- Home: centred hero ----------
+   Name, quote and bio are centred; the quote sits under the name instead
+   of in the corner. (These come last so they win over the earlier rules.) */
+
+.home .hero {
+  text-align: center;
+}
+
+/* Spacing: the quote sits close under the name (they read as one unit),
+   with a clearly bigger gap before the bio */
+.home .hero-name,
+html[data-font="mono"] .home .hero-name {
+  line-height: 1;
+  margin-bottom: 0;
+}
+
+.home .quote,
+html[data-font="mono"] .home .quote {
+  position: static;
+  width: auto;
+  text-align: center;
+  margin: 16px 0 44px;
+}
+
+/* Short laptop screens (around 720px tall): everything a size smaller
+   so the hero can stay centred without the page scrolling */
+@media (min-width: 760px) and (max-height: 780px) {
+  .home .site-header {
+    padding-top: 16px;
+    padding-bottom: 10px;
+  }
+  .home .site-footer {
+    padding-top: 10px;
+    padding-bottom: 16px;
+  }
+  .home .hero-name {
+    font-size: 46px;
+  }
+  .home .hero-bio {
+    font-size: 20px;
+  }
+  html[data-font="mono"] .home .hero-name {
+    font-size: 34px;
+  }
+  html[data-font="mono"] .home .hero-bio {
+    font-size: 15px;
+  }
+  .home .quote,
+  html[data-font="mono"] .home .quote {
+    margin-bottom: 34px;
+  }
+  
+  
+}
+
+/* ---------- Smooth transitions everywhere ---------- */
+
+/* Colour changes on hover fade instead of snapping */
+a,
+button,
+summary {
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease,
+              text-decoration-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* Each page fades in when it loads */
+body {
+  animation: page-in 0.45s ease both;
+}
+
+@keyframes page-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* The menu panel fades and slides in when it opens… */
+.menu[open] .menu-panel {
+  animation: menu-in 0.18s ease-out;
+}
+
+/* …and out when it closes (site.js adds the "closing" class first) */
+.menu.closing .menu-panel {
+  animation: menu-out 0.15s ease-in forwards;
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes menu-out {
+  from { opacity: 1; transform: translateY(0); }
+  to { opacity: 0; transform: translateY(-6px); }
+}
+
+/* ---------- A little more orange on the home page ---------- */
+
+/* The Latin quote in rust */
+.home .quote-text {
+  color: var(--accent);
+}
+
+/* While the name and quote decode, the not-yet-right letters flicker in rust */
+.hero-name .lens-char.unsure,
+.quote-text .lens-char.unsure {
+  color: var(--accent);
+  opacity: 0.6;
+}
+
+/* People who ask their OS for less motion get no transitions */
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
+
+/* ---------- Home: name left, quote right, bio vertically centred ----------
+   (At the end of the file so these win over the earlier hero rules.)
+   The hero's own box is just the bio, so the 3-row grid puts the bio in the
+   exact vertical middle of the screen. The name + quote row is lifted out
+   (position: absolute) and sits just above it: name on the left, quote on
+   the right. The bio is justified so its edges line up with both. */
+
+.home .hero {
+  position: relative;
+  text-align: left;
+}
+
+.home .hero-top {
+  position: absolute;
+  bottom: 100%;               /* directly above the bio… */
+  left: 0;
+  right: 0;
+  margin-bottom: 40px;        /* …with this much space in between */
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 12px 32px;
+}
+
+.home .quote,
+html[data-font="mono"] .home .quote {
+  text-align: right;
+  margin: 0;
+  position: relative;
+  top: 10px;                  /* a little below the name's baseline */
+}
+
+.home .hero-bio {
+  text-align: justify;
+  hyphens: none;              /* never split words across lines */
+  margin-bottom: 0;
+}
+
+@media (min-width: 760px) and (max-height: 780px) {
+  .home .hero-top {
+    margin-bottom: 30px;
+  }
+}
+
+/* Phones: no centring trick; name, quote, bio stacked and left-aligned */
+@media (max-width: 759px) {
+  .home .hero-top {
+    position: static;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-bottom: 28px;
+  }
+  .home .quote,
+  html[data-font="mono"] .home .quote {
+    text-align: left;
+    top: 0;
+  }
+  .home .hero-bio {
+    text-align: left;
+  }
+}
+
+/* "[vibecoded]" tag on project blurbs: small, mono, faint */
+.vibecoded {
+  font-family: var(--mono);
+  font-size: 0.8em;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
