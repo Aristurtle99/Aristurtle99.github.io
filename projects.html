@@ -52,14 +52,6 @@
       <div class="project-list">
 
         <article class="project-card">
-          <h3>Curious agent <span class="status">in progress · dec 2026</span></h3>
-          <p>A PPO agent in MiniGrid that explores using a JEPA world model's prediction error as its curiosity reward. The bet: predicting in latent space should ignore unpredictable noise (a "noisy TV") that traps pixel-prediction curiosity. Compared against pixel-prediction curiosity and RND.</p>
-          <div class="project-links">
-            <a href="https://github.com/Aristurtle99/curious-agent">code</a>
-          </div>
-        </article>
-
-        <article class="project-card">
           <h3>Inside the loop <span class="status">in progress · nov 2026</span></h3>
           <p>Small reasoning models often get stuck saying "Wait…" and second-guessing correct work. Using Qwen3.5-0.8B on MATH-500: logit lens, banned-word runs and activation steering to find a "stuck" direction, then weight-space programming and agent harnesses to patch it.</p>
           <div class="project-links">
@@ -77,6 +69,15 @@
       <!-- ===== Done ===== -->
       <h2 class="project-group-title" id="done">Done</h2>
       <div class="project-list">
+
+        <article class="project-card">
+          <h3>Curious agent <span class="status done">done · dec 2026</span></h3>
+          <p>A PPO agent in MiniGrid, paid for being surprised by a JEPA world model. It learned to spin in circles, a memory of what it had seen fixed that, and a "noisy TV" broke it again: 0% on every seed, even though the JEPA mostly ignored the noise.</p>
+          <div class="project-links">
+            <a href="writing/curious-agent.html">writeup</a>
+            <a href="https://github.com/Aristurtle99/curious-agent">code</a>
+          </div>
+        </article>
 
         <article class="project-card">
           <h3>GPT from scratch <span class="status done">done · nov 2026</span></h3>
