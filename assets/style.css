@@ -1040,3 +1040,24 @@ html[data-font="mono"] .site-footer { font-size: 15px; }
 .home .hero-bio {
   text-align: left;
 }
+
+/* ---------- Blog posts: solid black behind the text ----------
+   The loss-landscape lines stay visible around the column but not behind
+   the words, so long reading isn't distracting. The soft shadow in the
+   same black fades the edge instead of drawing a hard box. */
+main > article {
+  position: relative;
+  background: var(--bg);
+  margin: -24px -24px 0;
+  padding: 24px 24px 40px;
+  box-shadow: 0 0 28px 16px var(--bg);
+  border-radius: 12px;
+}
+
+@media (min-width: 760px) {
+  main > article {
+    margin: -40px -56px 0;
+    padding: 40px 56px 56px;
+    box-shadow: 0 0 48px 24px var(--bg);
+  }
+}
