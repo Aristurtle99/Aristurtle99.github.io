@@ -1034,3 +1034,9 @@ html[data-font="mono"] .site-footer { font-size: 15px; }
     top: 1.5px;
   }
 }
+
+/* Bio: left-aligned with a ragged right edge. Justified text stretched the
+   spaces into big gaps whenever a long word ("interpretability") wrapped. */
+.home .hero-bio {
+  text-align: left;
+}
