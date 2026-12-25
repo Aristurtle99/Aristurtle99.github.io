@@ -6,13 +6,15 @@
   <!-- build.py replaces every {{...}} below -->
   <title>{{title}} · Wildan</title>
   <meta name="description" content="{{summary}}">
-  <!-- Link preview when the post is shared (same image as the rest of the site) -->
+  <!-- Link preview when the post is shared: the post's own "image:" picture, or the site card -->
   <meta property="og:type" content="article">
   <meta property="og:site_name" content="Wildan">
   <meta property="og:title" content="{{title}}">
   <meta property="og:description" content="{{summary}}">
   <meta property="og:url" content="https://aristurtle99.github.io/writing/{{slug}}.html">
-  <meta property="og:image" content="https://aristurtle99.github.io/assets/og.png">
+  <meta property="og:image" content="https://aristurtle99.github.io/{{image}}">
+  <meta property="og:image:alt" content="{{image_alt}}">
+  <meta name="twitter:image" content="https://aristurtle99.github.io/{{image}}">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">

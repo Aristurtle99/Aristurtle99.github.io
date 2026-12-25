@@ -141,6 +141,10 @@ def build():
         title = front.get("title", slug)
         date = front.get("date", "2026-01-01")
         summary = front.get("summary", "")
+        # Optional: the picture shown when the post is shared (1200x630 works best).
+        # Without it, the site-wide card (assets/og.png) is used.
+        image = front.get("image", "assets/og.png")
+        image_alt = front.get("image_alt", title)
 
         protected_body, saved_math = protect_math(body)
         body_html = markdown.markdown(protected_body, extensions=["fenced_code", "tables"])
@@ -152,6 +156,8 @@ def build():
             "summary": html.escape(summary),
             "content": body_html,
             "slug": slug,
+            "image": html.escape(image),
+            "image_alt": html.escape(image_alt),
         })
         (OUTPUT_DIR / (slug + ".html")).write_text(page, encoding="utf-8")
         print("built:", "writing/" + slug + ".html")

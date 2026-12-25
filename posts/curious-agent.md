@@ -1,8 +1,10 @@
 ---
-title: I paid an AI for being surprised. It learned to spin in circles.
+title: I paid an RL agent for being surprised. It learned to spin in circles.
 date: 2026-12-25
 summary: Building a curious agent, giving it a memory, and breaking it with a TV.
 draft: false
+image: assets/img/curious-card.png
+image_alt: Chart: the curious agent's share of moves that are turns climbs from 29% to 96%
 ---
 
 I trained an agent to get out of a small maze and it got there 100% of the time. Then I put the same code in a maze with four rooms and it got 0%.
