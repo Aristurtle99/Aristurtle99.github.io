@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&family=JetBrains+Mono:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="assets/style.css?v=5">
+  <link rel="stylesheet" href="assets/style.css?v=6">
   <script src="assets/theme.js"></script>
 </head>
 <body>
@@ -47,31 +47,13 @@
     <main>
       <h1 class="hero-name" style="font-size: 44px;">Projects</h1>
 
-      <!-- ===== Current (in progress) ===== -->
-      <!-- id="current" lets other pages link straight here: projects.html#current -->
-      <h2 class="project-group-title" id="current">Current</h2>
+      <!-- ===== Featured ===== -->
+      <!-- Cards with class="featured" get the orange outline.
+           id="featured" lets other pages link straight here: projects.html#featured -->
+      <h2 class="project-group-title" id="featured">Featured</h2>
       <div class="project-list">
 
-        <article class="project-card">
-          <h3>Inside the loop <span class="status">in progress · nov 2026</span></h3>
-          <p>Small reasoning models often get stuck saying "Wait…" and second-guessing correct work. Using Qwen3.5-0.8B on MATH-500: logit lens, banned-word runs and activation steering to find a "stuck" direction, then weight-space programming and agent harnesses to patch it.</p>
-          <div class="project-links">
-            <a href="https://github.com/Aristurtle99/inside-the-loop">code</a>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <h3>Clinical NLP distillation <span class="status">in progress · dec 2026</span></h3>
-          <p>Distilling a large language model into a small one for clinical text: getting most of the big model's quality at a fraction of the size.</p>
-        </article>
-
-      </div>
-
-      <!-- ===== Done ===== -->
-      <h2 class="project-group-title" id="done">Done</h2>
-      <div class="project-list">
-
-        <article class="project-card">
+        <article class="project-card featured">
           <h3>Curious agent <span class="status done">done · dec 2026</span></h3>
           <p>A PPO agent in MiniGrid, paid for being surprised by a JEPA world model. It learned to spin in circles, a memory of what it had seen fixed that, and a "noisy TV" broke it again: 0% on every seed, even though the JEPA mostly ignored the noise.</p>
           <div class="project-links">
@@ -79,6 +61,25 @@
             <a href="https://github.com/Aristurtle99/curious-agent">code</a>
           </div>
         </article>
+
+        <article class="project-card featured">
+          <h3>Inside the loop <span class="status">in progress · nov 2026</span></h3>
+          <p>Small reasoning models often get stuck saying "Wait…" and second-guessing correct work. Using Qwen3.5-0.8B on MATH-500: logit lens, banned-word runs and activation steering to find a "stuck" direction, then weight-space programming and agent harnesses to patch it.</p>
+          <div class="project-links">
+            <a href="https://github.com/Aristurtle99/inside-the-loop">code</a>
+          </div>
+        </article>
+
+        <article class="project-card featured">
+          <h3>Clinical NLP distillation <span class="status">in progress · dec 2026</span></h3>
+          <p>Distilling a large language model into a small one for clinical text: getting most of the big model's quality at a fraction of the size.</p>
+        </article>
+
+      </div>
+
+      <!-- ===== Everything else ===== -->
+      <h2 class="project-group-title" id="other">Other</h2>
+      <div class="project-list">
 
         <article class="project-card">
           <h3>GPT from scratch <span class="status done">done · nov 2026</span></h3>

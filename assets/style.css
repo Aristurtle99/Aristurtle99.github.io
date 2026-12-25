@@ -1061,3 +1061,8 @@ main > article {
     box-shadow: 0 0 48px 24px var(--bg);
   }
 }
+
+/* Featured projects: same translucent card, with an orange outline */
+.project-card.featured {
+  border-color: rgba(232, 149, 107, 0.55);   /* the rust accent, softened */
+}
